@@ -6,6 +6,47 @@
 let currentConvoId = 'c5';
 let isAgentActive = true;
 let currentMobileView = 'list'; // list | chat | context
+let currentView = 'conversaciones'; // conversaciones | leads | config | panel
+
+/* --- Switch Main View --- */
+function showView(viewName) {
+  currentView = viewName;
+
+  const views = ['conversaciones', 'leads', 'config', 'panel'];
+  views.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) el.classList.add('hidden');
+  });
+
+  const active = document.getElementById('view-' + viewName);
+  if (active) active.classList.remove('hidden');
+
+  // Update sidebar nav active state
+  document.querySelectorAll('[data-view-nav]').forEach(link => {
+    const isActive = link.dataset.viewNav === viewName;
+    link.className = link.className
+      .replace('bg-brand-50 text-brand-600 font-medium', '')
+      .replace('text-stone-600 hover:bg-stone-50 hover:text-brand-600', '')
+      .trim();
+    if (isActive) {
+      link.classList.add('bg-brand-50', 'text-brand-600', 'font-medium');
+    } else {
+      link.classList.add('text-stone-600', 'hover:bg-stone-50', 'hover:text-brand-600');
+    }
+  });
+
+  // Update header title
+  const titles = {
+    conversaciones: 'Bandeja de Entrada',
+    leads:          'Leads',
+    config:         'Configuración',
+    panel:          'Panel General',
+  };
+  const headerTitle = document.getElementById('header-title');
+  if (headerTitle) headerTitle.textContent = titles[viewName] || '';
+
+  closeSidebar();
+}
 
 /* --- Select Conversation --- */
 function selectConvo(id) {
@@ -156,6 +197,16 @@ document.addEventListener('DOMContentLoaded', () => {
   renderConvoList();
   renderChat();
   renderContextPanel();
+  renderLeadsView();
+  renderConfigView();
+
+  // Sidebar view navigation
+  document.querySelectorAll('[data-view-nav]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showView(link.dataset.viewNav);
+    });
+  });
 
   // Agent toggle
   const agentToggle = document.getElementById('agent-toggle');

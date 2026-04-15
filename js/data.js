@@ -2,6 +2,19 @@
    ATC – Mock Data
    ================================================ */
 
+/* --- Leads Data --- */
+const leadsData = [
+  { id: 'l1', name: 'Juan Pérez',       phone: '+51 987 654 321', channel: 'WhatsApp', status: 'cerrado',   topic: 'Horarios',            date: '15/04/26', owner: 'Agente IA',           tags: ['Horario', 'Ubicación'] },
+  { id: 'l2', name: 'María Gómez',      phone: '+51 999 888 777', channel: 'WhatsApp', status: 'interesado',topic: 'Productos / Combos',  date: '15/04/26', owner: 'Agente IA',           tags: ['Medialunas', 'Café'] },
+  { id: 'l3', name: 'Carlos Ruiz',      phone: '+51 912 345 678', channel: 'WhatsApp', status: 'cerrado',   topic: 'Delivery',            date: '15/04/26', owner: 'Agente IA',           tags: ['Delivery', 'Rappi'] },
+  { id: 'l4', name: 'Empresa X (Ana)',  phone: '+51 955 444 333', channel: 'WhatsApp', status: 'escalado',  topic: 'Pedido Corporativo',  date: '15/04/26', owner: 'Diego (Ventas)',       tags: ['B2B', 'Catering'] },
+  { id: 'l5', name: 'Luis Torres',      phone: '+51 922 111 000', channel: 'WhatsApp', status: 'escalado',  topic: 'Pago / Recojo',       date: '15/04/26', owner: 'Valeria (Caja)',       tags: ['Pago', 'Alta Intención'] },
+  { id: 'l6', name: 'Sofía Mendoza',    phone: '+51 933 222 111', channel: 'Instagram',status: 'nuevo',     topic: 'Consulta de menú',    date: '15/04/26', owner: 'Agente IA',           tags: ['Instagram', 'Menú'] },
+  { id: 'l7', name: 'Pedro Alvarado',   phone: '+51 944 333 222', channel: 'Instagram',status: 'interesado',topic: 'Empanadas por mayor', date: '15/04/26', owner: 'Agente IA',           tags: ['Instagram', 'Mayor'] },
+  { id: 'l8', name: 'Carla Huanca',     phone: '+51 966 777 444', channel: 'WhatsApp', status: 'cerrado',   topic: 'Reserva mesa',        date: '14/04/26', owner: 'Agente IA',           tags: ['Reserva'] },
+];
+
+/* --- Conversations Data --- */
 const mockData = [
   {
     id: 'c1',
@@ -14,16 +27,24 @@ const mockData = [
     lastTime: '10:05 AM',
     tags: ['Horario', 'Ubicación', 'Frecuente'],
     owner: 'Agente IA',
-    rule: 'Consulta frecuente de menú principal. Resuelta automáticamente.',
+    rule: 'Consulta frecuente de horario y ubicación. Resuelta automáticamente con FAQ.',
     leadStatus: 'cerrado',
     messages: [
-      { sender: 'customer', text: 'Hola, buenos días. Quería saber en qué horario atienden y dónde están ubicados.', time: '10:02 AM' },
-      { sender: 'ai', text: '¡Hola Juan! Gracias por escribir a ATC. 😊 Nuestro horario de atención es de Lunes a Domingo de 7:30 AM a 9:00 PM. Nos encontramos en Av. La Marina 1234, San Miguel. ¡Te esperamos para disfrutar de un buen café y medialunas!', time: '10:02 AM' },
-      { sender: 'customer', text: 'Genial, muchas gracias. Pasaré más tarde.', time: '10:04 AM' },
-      { sender: 'ai', text: '¡Excelente! Aquí te esperamos. Que tengas un gran día.', time: '10:05 AM' }
+      { sender: 'customer', text: 'Hola buenos días', time: '10:01 AM' },
+      { sender: 'customer', text: 'quería saber si están abiertos hoy', time: '10:01 AM' },
+      { sender: 'ai', text: '¡Hola Juan! Buenos días, gracias por escribirnos 😊 Sí, hoy atendemos con normalidad.', time: '10:02 AM' },
+      { sender: 'customer', text: 'perfecto', time: '10:02 AM' },
+      { sender: 'customer', text: '¿y hasta qué hora?', time: '10:02 AM' },
+      { sender: 'ai', text: 'Nuestro horario es de Lunes a Domingo de 7:30 AM a 9:00 PM. ¡Te esperamos! ☕', time: '10:02 AM' },
+      { sender: 'customer', text: 'ah genial', time: '10:03 AM' },
+      { sender: 'customer', text: '¿y están en San Miguel no?', time: '10:03 AM' },
+      { sender: 'ai', text: 'Exacto 📍 Estamos en Av. La Marina 1234, San Miguel, frente al parque. Fácil de encontrar.', time: '10:03 AM' },
+      { sender: 'customer', text: 'okey muchas gracias', time: '10:04 AM' },
+      { sender: 'customer', text: 'paso luego entonces', time: '10:04 AM' },
+      { sender: 'ai', text: '¡Aquí te esperamos con un buen café y medialunas recién horneadas! 🥐 Hasta luego.', time: '10:05 AM' }
     ],
     timeline: [
-      { time: '10:02 AM', text: 'Lead entra por WhatsApp.' },
+      { time: '10:01 AM', text: 'Lead entra por WhatsApp.' },
       { time: '10:02 AM', text: 'IA responde automáticamente (FAQ).' },
       { time: '10:05 AM', text: 'Conversación marcada como Resuelta.' }
     ]
@@ -35,21 +56,33 @@ const mockData = [
     status: 'curso',
     statusLabel: 'En curso (IA)',
     topic: 'Disponibilidad de productos',
-    channel: 'Web Chat',
-    lastTime: '10:20 AM',
+    channel: 'WhatsApp',
+    lastTime: '10:22 AM',
     tags: ['Producto', 'Medialunas', 'Café'],
     owner: 'Agente IA',
-    rule: 'Consulta de stock. Mantener en IA hasta intención de pago.',
+    rule: 'Consulta de stock activa. Mantener en IA hasta intención de pago o pedido concreto.',
     leadStatus: 'interesado',
     messages: [
-      { sender: 'customer', text: 'Hola, ¿tienen disponibilidad de medialunas de manteca ahora mismo? ¿Y hacen combos con capuccino?', time: '10:18 AM' },
-      { sender: 'ai', text: '¡Hola María! Sí, tenemos medialunas de manteca recién horneadas listas para ti. 🥐☕ Y sí, contamos con el "Combo Porteño" que incluye 2 medialunas + 1 Capuccino tradicional por S/ 18. ¿Te gustaría reservar un pedido para recoger?', time: '10:18 AM' },
-      { sender: 'customer', text: 'Suena bien, ¿qué otros postres tienen?', time: '10:20 AM' }
+      { sender: 'customer', text: 'Buenas!', time: '10:17 AM' },
+      { sender: 'ai', text: '¡Hola María! Buenas, ¿en qué te ayudamos hoy? 😊', time: '10:17 AM' },
+      { sender: 'customer', text: 'quería saber si tienen medialunas de manteca', time: '10:17 AM' },
+      { sender: 'customer', text: 'de esas bien doraditas jaja', time: '10:18 AM' },
+      { sender: 'ai', text: '¡Sí! Tenemos medialunas de manteca recién horneadas, salen del horno entre las 7:30 y las 9 AM y a las 2 PM. Bien doraditas y hojaldradas 🥐', time: '10:18 AM' },
+      { sender: 'customer', text: 'uy qué rico', time: '10:18 AM' },
+      { sender: 'customer', text: '¿y tienen algún combo con café?', time: '10:19 AM' },
+      { sender: 'ai', text: '¡Claro! Tenemos el *Combo Porteño*: 2 medialunas de manteca + 1 capuccino tradicional por S/ 18. También el *Combo Completo*: 2 medialunas + jugo de naranja natural por S/ 15. ¿Alguno te llama la atención?', time: '10:19 AM' },
+      { sender: 'customer', text: 'el porteño suena bien', time: '10:20 AM' },
+      { sender: 'customer', text: 'oye y también tienen postres?', time: '10:20 AM' },
+      { sender: 'customer', text: 'tipo tortas o algo así', time: '10:21 AM' },
+      { sender: 'ai', text: '¡Sí! Tenemos torta de ricota, rogel (hojaldre con dulce de leche), brownie de chocolate y cheesecake del día. ¿Quieres que te reserve el combo porteño más algún postre para pasar a recoger?', time: '10:21 AM' },
+      { sender: 'customer', text: 'mejor paso primero a ver', time: '10:22 AM' },
+      { sender: 'customer', text: 'pero eso sí preferiría no esperar mucho', time: '10:22 AM' }
     ],
     timeline: [
-      { time: '10:18 AM', text: 'Lead entra por Web Chat.' },
-      { time: '10:18 AM', text: 'IA identifica intención de producto y ofrece combo.' },
-      { time: '10:20 AM', text: 'Cliente consulta catálogo extendido.' }
+      { time: '10:17 AM', text: 'Lead entra por WhatsApp.' },
+      { time: '10:18 AM', text: 'IA identifica interés en producto.' },
+      { time: '10:19 AM', text: 'IA ofrece combos disponibles.' },
+      { time: '10:22 AM', text: 'Cliente evalúa visita presencial.' }
     ]
   },
   {
@@ -60,21 +93,35 @@ const mockData = [
     statusLabel: 'Orientado (IA)',
     topic: 'Consulta de Delivery',
     channel: 'WhatsApp',
-    lastTime: '09:45 AM',
-    tags: ['Delivery', 'Logística'],
+    lastTime: '09:47 AM',
+    tags: ['Delivery', 'Logística', 'Rappi'],
     owner: 'Agente IA',
-    rule: 'Regla de negocio: No hay delivery propio. Orientar a apps de terceros.',
+    rule: 'Regla de negocio: Sin motorizado propio. Orientar a Rappi / PedidosYa o recojo en tienda.',
     leadStatus: 'cerrado',
     messages: [
-      { sender: 'customer', text: 'Buenos días, ¿hacen delivery a Magdalena? Quiero unas empanadas de carne.', time: '09:40 AM' },
-      { sender: 'ai', text: '¡Hola Carlos! Por el momento no contamos con motorizado propio para delivery directo. Sin embargo, puedes encontrarnos en las aplicaciones de Rappi y PedidosYa para envíos a Magdalena, o si prefieres, puedes hacer tu pedido por aquí y pasar a recogerlo en nuestra tienda en San Miguel. ¿Cómo prefieres proceder?', time: '09:41 AM' },
-      { sender: 'customer', text: 'Ah ok, lo pido por Rappi mejor. Gracias.', time: '09:44 AM' },
-      { sender: 'ai', text: '¡Perfecto Carlos! Búscanos como "ATC - Sabores Argentinos" en Rappi. ¡Que disfrutes tus empanadas!', time: '09:45 AM' }
+      { sender: 'customer', text: 'Hola', time: '09:38 AM' },
+      { sender: 'ai', text: '¡Hola Carlos! Bienvenido a ATC 😊 ¿En qué te ayudamos?', time: '09:38 AM' },
+      { sender: 'customer', text: 'hacen delivery?', time: '09:39 AM' },
+      { sender: 'customer', text: 'es que estoy en Magdalena', time: '09:39 AM' },
+      { sender: 'ai', text: 'Hola, por el momento no contamos con motorizado propio para delivery. Pero hay dos opciones para ti 👇', time: '09:40 AM' },
+      { sender: 'ai', text: '📱 Opción 1: Pedido por Rappi o PedidosYa — búscanos como "ATC - Sabores Argentinos". Llega hasta Magdalena.\n\n🏪 Opción 2: Hacer el pedido aquí y pasar a recoger en nuestra tienda (Av. La Marina 1234, San Miguel).', time: '09:40 AM' },
+      { sender: 'customer', text: 'ah ok', time: '09:41 AM' },
+      { sender: 'customer', text: 'y por rappi está todo el menú?', time: '09:42 AM' },
+      { sender: 'ai', text: 'En Rappi tenemos buena parte: empanadas, medialunas, combos de café y algunos postres. El menú completo lo tenemos aquí en tienda 😊', time: '09:42 AM' },
+      { sender: 'customer', text: 'no tranqui', time: '09:43 AM' },
+      { sender: 'customer', text: 'quiero unas empanadas de carne', time: '09:43 AM' },
+      { sender: 'customer', text: 'esas están en rappi?', time: '09:44 AM' },
+      { sender: 'ai', text: '¡Sí! Las empanadas de carne cortada a cuchillo están en Rappi. Son las más pedidas 🥟', time: '09:44 AM' },
+      { sender: 'customer', text: 'genial', time: '09:45 AM' },
+      { sender: 'customer', text: 'las pido por ahí entonces', time: '09:45 AM' },
+      { sender: 'customer', text: 'gracias!', time: '09:46 AM' },
+      { sender: 'ai', text: '¡Perfecto Carlos! Que las disfrutes 🥟 Cualquier consulta, aquí estamos. ¡Hasta pronto!', time: '09:47 AM' }
     ],
     timeline: [
-      { time: '09:40 AM', text: 'Consulta de delivery recibida.' },
-      { time: '09:41 AM', text: 'IA aplica regla de redirección a Apps.' },
-      { time: '09:45 AM', text: 'Cliente derivado a Rappi exitosamente.' }
+      { time: '09:38 AM', text: 'Lead entra por WhatsApp.' },
+      { time: '09:40 AM', text: 'IA aplica regla: sin delivery propio.' },
+      { time: '09:40 AM', text: 'IA ofrece Rappi / recojo en tienda.' },
+      { time: '09:47 AM', text: 'Cliente derivado a Rappi exitosamente.' }
     ]
   },
   {
@@ -85,24 +132,36 @@ const mockData = [
     statusLabel: 'Escalado',
     topic: 'Pedido Grande Corporativo',
     channel: 'WhatsApp',
-    lastTime: '10:25 AM',
+    lastTime: '10:27 AM',
     tags: ['Pedido Grande', 'Catering', 'B2B'],
-    owner: 'Humano (Pendiente)',
-    rule: 'CRÍTICO: Detección de "evento" o "oficina" y volumen grande. Escalar inmediatamente para atención personalizada.',
+    owner: 'Humano (Diego - Ventas)',
+    rule: 'CRÍTICO: Palabras clave detectadas → "oficina", "docenas", "corporativo". Escalamiento automático a asesor corporativo.',
     leadStatus: 'escalado',
     messages: [
-      { sender: 'customer', text: 'Hola, somos una oficina cerca de su local. Queremos hacer un pedido para un desayuno corporativo mañana.', time: '10:22 AM' },
-      { sender: 'customer', text: 'Serían unas 5 docenas de facturas surtidas, 20 empanadas de pollo y 10 termos de café. ¿Hacen ese tipo de pedidos?', time: '10:23 AM' },
-      { sender: 'ai', text: '¡Hola Ana! Qué gusto saludarte. Sí, por supuesto, atendemos pedidos corporativos con mucho gusto. 🥐☕', time: '10:23 AM' },
-      { sender: 'system', text: '--- El agente IA detectó un "Pedido Grande". Escalamiento automático activado. ---', time: '10:23 AM' },
-      { sender: 'ai', text: 'Para coordinar los detalles de cantidades, presentación y asegurar que todo salga perfecto para tu evento, te derivo en este momento con un asesor de nuestro equipo corporativo.', time: '10:23 AM' },
-      { sender: 'human', text: 'Hola Ana, soy Diego, encargado de ventas corporativas. Excelente elección. Te paso nuestro catálogo especial para oficinas y coordinamos el horario de recojo para mañana a primera hora. ¿Tienen alguna restricción alimentaria?', time: '10:25 AM' }
+      { sender: 'customer', text: 'Hola buen día!', time: '10:20 AM' },
+      { sender: 'ai', text: '¡Buen día! Bienvenida a ATC 😊 ¿En qué te ayudamos?', time: '10:20 AM' },
+      { sender: 'customer', text: 'mira', time: '10:20 AM' },
+      { sender: 'customer', text: 'somos una oficina acá cerca de seu local', time: '10:21 AM' },
+      { sender: 'customer', text: 'y queremos hacer un pedido para mañana para un desayuno corporativo', time: '10:21 AM' },
+      { sender: 'ai', text: '¡Hola! Qué bueno escucharte 😊 Sí, atendemos pedidos corporativos. ¿Me comentas qué necesitarían?', time: '10:21 AM' },
+      { sender: 'customer', text: 'serían unas 5 docenas de facturas surtidas', time: '10:22 AM' },
+      { sender: 'customer', text: '20 empanadas de pollo', time: '10:22 AM' },
+      { sender: 'customer', text: 'y como 10 termos de café americano', time: '10:22 AM' },
+      { sender: 'ai', text: '¡Perfecto, anotado! Ese volumen lo manejamos con gusto 🥐', time: '10:23 AM' },
+      { sender: 'system', text: '⚡ Escalamiento automático — Pedido corporativo grande detectado', time: '10:23 AM' },
+      { sender: 'ai', text: 'Para coordinar bien los detalles, cantidades exactas, presentación y horario de entrega, te derivo con nuestro equipo corporativo. Te van a atender personalmente para que todo salga perfecto 🙌', time: '10:23 AM' },
+      { sender: 'human', text: 'Hola Ana! Soy Diego, encargado de ventas corporativas. ¡Qué gusto!', time: '10:25 AM' },
+      { sender: 'human', text: '¿Para el desayuno de mañana, a qué hora lo necesitarían? ¿Lo recogen en tienda o mandamos a buscar?', time: '10:25 AM' },
+      { sender: 'customer', text: 'a las 8:30 AM', time: '10:26 AM' },
+      { sender: 'customer', text: 'mandamos a alguien a recogerlo', time: '10:26 AM' },
+      { sender: 'human', text: 'Perfecto! Agendiamos todo para las 8:15 AM así está listo. ¿Tienen alguna restricción alimentaria en la oficina?', time: '10:27 AM' }
     ],
     timeline: [
-      { time: '10:22 AM', text: 'Lead corporativo detectado.' },
-      { time: '10:23 AM', text: 'IA procesa palabras clave: "oficina", "docenas", "evento".' },
-      { time: '10:23 AM', text: 'Caso escalado a asesor de ventas.' },
-      { time: '10:25 AM', text: 'Humano (Diego) toma el control de la conversación.' }
+      { time: '10:20 AM', text: 'Lead entra por WhatsApp.' },
+      { time: '10:22 AM', text: 'IA detecta volumen corporativo.' },
+      { time: '10:23 AM', text: 'Escalamiento automático activado.' },
+      { time: '10:25 AM', text: 'Diego (Ventas) toma el control.' },
+      { time: '10:27 AM', text: 'Coordinando hora de recojo.' }
     ]
   },
   {
@@ -113,24 +172,105 @@ const mockData = [
     statusLabel: 'Esperando Pago',
     topic: 'Intención de Pago',
     channel: 'WhatsApp',
-    lastTime: '10:30 AM',
+    lastTime: '10:32 AM',
     tags: ['Pago', 'Cierre', 'Alta Intención'],
-    owner: 'Humano (Ventas)',
-    rule: 'ESCALAMIENTO POSTVENTA: El cliente confirmó el pedido y solicitó método de pago. El humano debe enviar link o Yape/Plin y coordinar entrega/recojo.',
+    owner: 'Humano (Valeria - Caja)',
+    rule: 'ESCALAMIENTO POSTVENTA: Cliente confirmó pedido y solicitó método de pago. Caja envía Yape/Plin o link de tarjeta.',
     leadStatus: 'escalado',
     messages: [
-      { sender: 'customer', text: 'Quiero 1 docena de empanadas de carne cortada a cuchillo y 4 cafés americanos.', time: '10:26 AM' },
-      { sender: 'ai', text: '¡Excelente elección Luis! 🥟☕ Resumo tu pedido: 1 Docena de Empanadas de Carne y 4 Cafés Americanos. El total sería de S/ 115. ¿Confirmas el pedido para prepararlo?', time: '10:26 AM' },
-      { sender: 'customer', text: 'Sí, confirmo. ¿Cómo les pago? Voy a pasar a recogerlo en 30 minutos.', time: '10:28 AM' },
-      { sender: 'system', text: '--- Intención de pago detectada. Derivando a asesor para cierre seguro. ---', time: '10:28 AM' },
-      { sender: 'ai', text: '¡Perfecto Luis! Para procesar tu pago de forma segura y confirmar que tu pedido estará listo a tiempo, te conecto con un miembro de nuestro equipo en caja.', time: '10:28 AM' },
-      { sender: 'human', text: '¡Hola Luis! Soy Valeria de caja. Tu pedido ya está pasando a cocina. Puedes pagarnos por Yape al número 999111222 o te genero un link de pago con tarjeta. ¿Qué prefieres?', time: '10:30 AM' }
+      { sender: 'customer', text: 'buenas tardes!', time: '10:24 AM' },
+      { sender: 'ai', text: '¡Buenas tardes Luis! ¿En qué te ayudamos hoy? 😊', time: '10:24 AM' },
+      { sender: 'customer', text: 'quiero hacer un pedido para recoger', time: '10:24 AM' },
+      { sender: 'ai', text: '¡Con gusto! Cuéntame qué te gustaría pedir 🥟☕', time: '10:25 AM' },
+      { sender: 'customer', text: 'una docena de empanadas de carne cortada a cuchillo', time: '10:25 AM' },
+      { sender: 'customer', text: 'y 4 cafés americanos para llevar', time: '10:25 AM' },
+      { sender: 'ai', text: '¡Excelente elección! Anoto:\n🥟 1 Docena Empanadas de Carne\n☕ 4 Cafés Americanos\n\nTotal: S/ 115. ¿Confirmas?', time: '10:26 AM' },
+      { sender: 'customer', text: 'sí confirmo', time: '10:27 AM' },
+      { sender: 'customer', text: 'paso en 30 minutos', time: '10:27 AM' },
+      { sender: 'customer', text: 'cómo les pago?', time: '10:28 AM' },
+      { sender: 'system', text: '⚡ Escalamiento automático — Intención de pago detectada', time: '10:28 AM' },
+      { sender: 'ai', text: '¡Perfecto Luis! Para el cobro seguro te conecto con caja ahora 🙌', time: '10:28 AM' },
+      { sender: 'human', text: '¡Hola Luis! Soy Valeria de caja 😊 Tu pedido ya está en cocina.', time: '10:30 AM' },
+      { sender: 'human', text: 'Puedes pagar por:\n💚 Yape → 999 111 222\n💛 Plin → 999 111 222\n💳 O link de pago con tarjeta\n\n¿Cuál prefieres?', time: '10:30 AM' },
+      { sender: 'customer', text: 'por yape perfecto', time: '10:31 AM' },
+      { sender: 'customer', text: 'ya lo envío', time: '10:31 AM' },
+      { sender: 'human', text: '¡Genial! Cuando hagas el pago, mándame la captura y confirmo 🥟 Listo en aprox. 20 min.', time: '10:32 AM' }
     ],
     timeline: [
-      { time: '10:26 AM', text: 'IA toma el pedido correctamente.' },
-      { time: '10:28 AM', text: 'Cliente confirma y pide métodos de pago.' },
-      { time: '10:28 AM', text: 'Escalamiento de postventa activado por seguridad.' },
-      { time: '10:30 AM', text: 'Caja (Valeria) asume para cobro y coordinación.' }
+      { time: '10:24 AM', text: 'Lead entra por WhatsApp.' },
+      { time: '10:26 AM', text: 'IA toma pedido y cotiza S/ 115.' },
+      { time: '10:28 AM', text: 'Cliente confirma y solicita pago.' },
+      { time: '10:28 AM', text: 'Escalamiento postventa activado.' },
+      { time: '10:30 AM', text: 'Valeria (Caja) asume cobro.' },
+      { time: '10:32 AM', text: 'Cliente elige Yape — pago en curso.' }
+    ]
+  },
+  {
+    id: 'c6',
+    customerName: 'Sofía Mendoza',
+    phone: '+51 933 222 111',
+    status: 'nuevo',
+    statusLabel: 'Lead Nuevo',
+    topic: 'Consulta de menú – Instagram',
+    channel: 'Instagram',
+    lastTime: '10:45 AM',
+    tags: ['Instagram', 'Menú', 'Nuevo'],
+    owner: 'Agente IA',
+    rule: 'Lead nuevo desde Instagram DM. Responder con menú destacado y redirigir a WhatsApp si hay intención de compra.',
+    leadStatus: 'nuevo',
+    messages: [
+      { sender: 'customer', text: 'Hola! vi sus posts en instagram', time: '10:42 AM' },
+      { sender: 'customer', text: 'qué rico se ve todo la verdad', time: '10:42 AM' },
+      { sender: 'ai', text: '¡Hola Sofía! Gracias, nos alegra mucho 🥐☕ ¡Todo es casero y artesanal!', time: '10:43 AM' },
+      { sender: 'customer', text: 'tienen menú fijo o varía?', time: '10:43 AM' },
+      { sender: 'ai', text: 'Tenemos base fija: medialunas, empanadas (carne, pollo, j&q), cafés, jugos naturales, combos y postres. Algunos especiales del día varían 😊', time: '10:43 AM' },
+      { sender: 'customer', text: 'ay que rico', time: '10:44 AM' },
+      { sender: 'customer', text: 'están en qué distrito?', time: '10:44 AM' },
+      { sender: 'ai', text: 'Estamos en San Miguel, Av. La Marina 1234 📍 ¿Vienes desde lejos?', time: '10:44 AM' },
+      { sender: 'customer', text: 'de miraflores', time: '10:45 AM' },
+      { sender: 'customer', text: 'un poco lejos pero lo vale jajaja', time: '10:45 AM' },
+      { sender: 'ai', text: '¡Totalmente vale el viaje! 😄 Si quieres hacer un pedido anticipado para que esté listo cuando llegues, escríbenos también por WhatsApp al +51 987 000 111. ¡Aquí te esperamos!', time: '10:45 AM' }
+    ],
+    timeline: [
+      { time: '10:42 AM', text: 'Lead entra por Instagram DM.' },
+      { time: '10:43 AM', text: 'IA responde con menú y ubicación.' },
+      { time: '10:45 AM', text: 'IA redirige a WhatsApp para pedido.' }
+    ]
+  },
+  {
+    id: 'c7',
+    customerName: 'Pedro Alvarado',
+    phone: '+51 944 333 222',
+    status: 'curso',
+    statusLabel: 'En curso (IA)',
+    topic: 'Empanadas por mayor – Instagram',
+    channel: 'Instagram',
+    lastTime: '11:05 AM',
+    tags: ['Instagram', 'Mayor', 'B2B'],
+    owner: 'Agente IA',
+    rule: 'Consulta de compra al por mayor desde Instagram. Mantener en IA y evaluar escalamiento a ventas corporativas.',
+    leadStatus: 'interesado',
+    messages: [
+      { sender: 'customer', text: 'buenas', time: '10:58 AM' },
+      { sender: 'ai', text: '¡Buenas, Pedro! ¿En qué te ayudamos? 😊', time: '10:58 AM' },
+      { sender: 'customer', text: 'les compro empanadas por mayor?', time: '10:59 AM' },
+      { sender: 'customer', text: 'tengo una reunión de empresa este viernes', time: '10:59 AM' },
+      { sender: 'ai', text: '¡Claro que sí! Para pedidos al por mayor trabajamos desde una docena. ¿Cuántas empanadas necesitas y de qué relleno?', time: '10:59 AM' },
+      { sender: 'customer', text: 'unas 3 docenas', time: '11:00 AM' },
+      { sender: 'customer', text: 'mitad de carne y mitad de pollo', time: '11:00 AM' },
+      { sender: 'ai', text: 'Perfecto: 36 empanadas, 18 de carne + 18 de pollo. ¿Para qué hora las necesitas el viernes?', time: '11:01 AM' },
+      { sender: 'customer', text: 'para las 12', time: '11:02 AM' },
+      { sender: 'customer', text: 'mediodía', time: '11:02 AM' },
+      { sender: 'ai', text: '¡Sin problema! Para el viernes 12:00 PM las tenemos listas. ¿Las recoges tú en tienda?', time: '11:03 AM' },
+      { sender: 'customer', text: 'sí paso yo', time: '11:04 AM' },
+      { sender: 'customer', text: 'y cuánto sale?', time: '11:04 AM' },
+      { sender: 'ai', text: '36 empanadas con pedido anticipado: aprox. S/ 144. Para confirmar y asegurar producción, ¿quieres que te pase con un asesor? También puedes confirmar por WhatsApp al +51 987 000 111 📲', time: '11:05 AM' }
+    ],
+    timeline: [
+      { time: '10:58 AM', text: 'Lead entra por Instagram DM.' },
+      { time: '11:00 AM', text: 'IA identifica pedido al por mayor.' },
+      { time: '11:03 AM', text: 'IA coordina fecha y hora.' },
+      { time: '11:05 AM', text: 'IA cotiza S/ 144 y sugiere confirmación.' }
     ]
   }
 ];
